@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="用虚构账本体验 LifeBalance V4.6 的净值趋势、退休推演与财务体检。">
+  <title>余生 LifeBalance · V4.6 演示</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">余</span><span>LifeBalance<small>余生 · V4.6 演示</small></span></a>
+      <nav aria-label="演示导航">
+        <a href="#overview">总览</a><a href="#outlook">净值与推演</a><a href="#stress">压力测试</a><a href="#health">财务体检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview" aria-labelledby="overview-title">
+      <div>
+        <p class="eyebrow">虚构账本 · 2026 年 6 月</p>
+        <h1 id="overview-title">财务总览</h1>
+        <p class="hero-copy">用示例账本看看净值怎么变化，以及不同开支和退休年龄会怎样影响资金余额。</p>
+        <a class="hero-link" href="#outlook">开始推演 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-value">
+        <span>当前净资产</span>
+        <strong id="net-worth">—</strong>
+        <span id="net-worth-change"></span>
+      </div>
+    </section>
+
+    <dl class="kpis" aria-label="示例账本指标">
+      <div><dt>流动储备</dt><dd id="cash-reserve">—</dd></div>
+      <div><dt>月收入</dt><dd id="monthly-income">—</dd></div>
+      <div><dt>月结余 <span>按所选开支</span></dt><dd id="monthly-surplus">—</dd></div>
+    </dl>
+
+    <section class="card" id="outlook" aria-labelledby="outlook-title">
+      <div class="card-header">
+        <div><h2 id="outlook-title">净值与退休推演</h2><p id="chart-description"></p></div>
+        <div class="segments" aria-label="图表视图" role="group">
+          <button type="button" data-view="history" aria-pressed="true">净值趋势</button>
+          <button type="button" data-view="projection" aria-pressed="false">退休推演</button>
+        </div>
+      </div>
+      <div class="choices" id="history-settings">
+        <label for="history-range">查看范围</label>
+        <select id="history-range"><option value="12">最近 12 个月</option><option value="6">最近 6 个月</option></select>
+      </div>
+      <div class="choices projection-settings" id="projection-settings" hidden>
+        <label for="expenses">每月开支</label>
+        <select id="expenses"><option value="6400">6,400 元</option><option value="8400" selected>8,400 元</option><option value="10600">10,600 元</option></select>
+        <label for="retirement-age">退休年龄</label>
+        <select id="retirement-age"><option>48</option><option selected>52</option><option>56</option><option>60</option></select>
+      </div>
+      <figure class="chart">
+        <canvas id="outlook-chart" role="img" aria-label="示例净值趋势图"></canvas>
+        <figcaption id="chart-summary" aria-live="polite"></figcaption>
+      </figure>
+      <details class="chart-data">
+        <summary>查看图表数据</summary>
+        <div class="table-scroll"><table><thead><tr><th scope="col" id="period-heading">月份</th><th scope="col">期末净值</th></tr></thead><tbody id="chart-rows"></tbody></table></div>
+      </details>
+    </section>
+
+    <div class="section-grid">
+      <section class="card" id="stress" aria-labelledby="stress-title">
+        <div class="card-header"><div><h2 id="stress-title">危机压力测试</h2><p>选择一个虚构冲击，观察净资产变化。</p></div></div>
+        <div class="choices"><label for="stress-scenario">冲击情景</label><select id="stress-scenario"><option value="market">股票大幅下跌</option><option value="rates">利率快速上行</option><option value="income">收入中断 6 个月</option></select></div>
+        <div class="stress-result" aria-live="polite">
+          <span>净值变化</span><strong id="stress-loss">—</strong><span id="stress-balance"></span>
+        </div>
+        <p class="note" id="stress-detail"></p>
+      </section>
+
+      <section class="card" id="health" aria-labelledby="health-title">
+        <div class="card-header"><div><h2 id="health-title">财务体检</h2><p>按当前演示假设计算。</p></div></div>
+        <ul class="health-list" aria-live="polite">
+          <li><div><span>流动储备覆盖开支</span><small>示例参考线为 12 个月</small></div><strong id="reserve-months">—</strong></li>
+          <li><div><span>资产负债率</span><small>负债 ÷ 总资产</small></div><strong id="debt-ratio">—</strong></li>
+          <li><div><span>退休资金覆盖到</span><small>由所选开支和退休年龄决定</small></div><strong id="coverage-age">—</strong></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer><p>所有账户、金额和冲击情景均为虚构。推演结果仅用于体验。</p></footer>
+  </main>
+</body>
+</html>
